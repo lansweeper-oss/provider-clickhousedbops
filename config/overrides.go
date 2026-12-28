@@ -78,6 +78,7 @@ func Configure(p *config.Provider) {
 
 	p.AddResourceConfigurator("clickhousedbops_grant_privilege", func(r *config.Resource) {
 		r.InitializerFns = append(r.InitializerFns, backfillGrantPrivilegeDefaults())
+		r.TerraformConfigurationInjector = defaultCurrentGrants
 		r.References["database_name"] = config.Reference{
 			TerraformName: "clickhousedbops_database",
 		}
