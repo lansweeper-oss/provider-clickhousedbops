@@ -65,3 +65,20 @@ func backfillGrantPrivilegeDefaults() config.NewInitializerFn {
 		})
 	}
 }
+
+// defaultCurrentGrants sets current_grants to its upstream default when the spec leaves it out.
+//
+// Upjet rebuilds the Terraform state from the spec when it has no cached state and
+// status.atProvider is empty, which backfillGrantPrivilegeDefaults cannot help with.
+// This happens to a new grant when the first read after its creation does not find it.
+// Without this default the rebuilt state holds null, and the plan from null to false
+// requires a replacement, so the grant never syncs.
+//
+// It can be removed once upjet sets schema defaults in the rebuilt state:
+// https://github.com/crossplane/upjet/pull/852
+func defaultCurrentGrants(_, params map[string]any) error {
+	if _, ok := params["current_grants"]; !ok {
+		params["current_grants"] = false
+	}
+	return nil
+}
