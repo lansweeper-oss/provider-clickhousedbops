@@ -5,7 +5,7 @@ go 1.27.5
 tool golang.org/x/tools/cmd/goimports
 
 require (
-	dario.cat/mergo v1.0.2
+	dario.cat/mergo v1.1.0
 	github.com/ClickHouse/clickhouse-go/v2 v2.53.0
 	github.com/ClickHouse/terraform-provider-clickhousedbops v1.14.0
 	github.com/alecthomas/kong v1.17.0
